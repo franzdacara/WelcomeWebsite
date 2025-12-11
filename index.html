@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to our Website</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#home" class="nav__logo">
+                <img src="img/Profi-half.jpg" alt="Digital Solutions Logo" class="logo-img">
+                <span>DigiSolutions</span>
+            </a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link active">Home</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#about" class="nav__link">About</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#services" class="nav__link">Services</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contact" class="nav__link">Contact</a>
+                    </li>
+                    <li class="nav__item">
+                        <button class="btn btn-primary nav__order-btn" id="orderBtn">
+                            <i class="fas fa-shopping-cart"></i> Order
+                        </button>
+                    </li>
+                </ul>
+                <div class="nav__close" id="nav-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero__container container">
+                <div class="hero__content">
+                    <span class="hero__subtitle">Welcome to Digital Excellence</span>
+                    <h1 class="hero__title">
+                        We Create <span class="highlight">Digital Solutions</span> 
+                        That Drive Results
+                    </h1>
+                    <p class="hero__description">
+                        Transform your business with our cutting-edge digital services. 
+                        From stunning websites to powerful SEO strategies, we help you 
+                        succeed in the digital world.
+                    </p>
+                    <div class="hero__buttons">
+                        <a href="#services" class="btn btn-primary btn-lg">
+                            <i class="fas fa-rocket"></i> Our Services
+                        </a>
+                        <a href="#contact" class="btn btn-outline btn-lg">
+                            <i class="fas fa-phone"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+                <div class="hero__image">
+                    <div class="hero__img-wrapper">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-code"></i>
+                            <span>Web Dev</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-search"></i>
+                            <span>SEO</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Growth</span>
+                        </div>
+                        <div class="hero-shape"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__wave">
+                <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats__grid">
+                    <div class="stat__item">
+                        <div class="stat__icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="stat__number" data-count="500">0</h3>
+                        <p class="stat__label">Happy Clients</p>
+                    </div>
+                    <div class="stat__item">
+                        <div class="stat__icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="stat__number" data-count="850">0</h3>
+                        <p class="stat__label">Projects Completed</p>
+                    </div>
+                    <div class="stat__item">
+                        <div class="stat__icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3 class="stat__number" data-count="15">0</h3>
+                        <p class="stat__label">Awards Won</p>
+                    </div>
+                    <div class="stat__item">
+                        <div class="stat__icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <h3 class="stat__number" data-count="10000">0</h3>
+                        <p class="stat__label">Cups of Coffee</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about__content">
+                    <div class="about__image">
+                        <div class="about__img-wrapper">
+                            <img src="img/Profi-half.jpg" alt="About Us">
+                            <div class="experience-badge">
+                                <span class="years">10+</span>
+                                <span class="text">Years Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about__info">
+                        <span class="section__subtitle">About Us</span>
+                        <h2 class="section__title">We Are Digital Experts</h2>
+                        <p class="about__description">
+                            We are a team of passionate digital experts dedicated to helping 
+                            businesses thrive in the online world. With years of experience and 
+                            a commitment to excellence, we deliver solutions that make a difference.
+                        </p>
+                        <div class="about__features">
+                            <div class="feature__item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Expert Team</span>
+                            </div>
+                            <div class="feature__item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>24/7 Support</span>
+                            </div>
+                            <div class="feature__item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Quality Work</span>
+                            </div>
+                            <div class="feature__item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>On-Time Delivery</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-arrow-right"></i> Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="services__header">
+                    <div class="services__title-wrapper">
+                        <span class="section__subtitle">What We Offer</span>
+                        <h2 class="section__title">Services</h2>
+                    </div>
+                    <button class="btn btn-secondary" id="liftBtn">
+                        <i class="fas fa-chevron-down"></i> Lift
+                    </button>
+                </div>
+                
+                <div class="services__content" id="servicesContent">
+                    <div class="services__grid">
+                        <!-- Web Development -->
+                        <div class="service__card">
+                            <div class="service__icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="service__title">Web Development</h3>
+                            <p class="service__description">
+                                We create stunning, responsive websites that captivate your audience 
+                                and drive conversions. From simple landing pages to complex web applications, 
+                                we've got you covered.
+                            </p>
+                            <ul class="service__features">
+                                <li><i class="fas fa-check"></i> Custom Website Design</li>
+                                <li><i class="fas fa-check"></i> Responsive Development</li>
+                                <li><i class="fas fa-check"></i> E-commerce Solutions</li>
+                                <li><i class="fas fa-check"></i> CMS Integration</li>
+                            </ul>
+                            <a href="#" class="service__link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- SEO -->
+                        <div class="service__card">
+                            <div class="service__icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3 class="service__title">SEO</h3>
+                            <p class="service__description">
+                                Boost your online visibility and rank higher on search engines. 
+                                Our proven SEO strategies help you attract more organic traffic 
+                                and grow your business.
+                            </p>
+                            <ul class="service__features">
+                                <li><i class="fas fa-check"></i> Keyword Research</li>
+                                <li><i class="fas fa-check"></i> On-Page Optimization</li>
+                                <li><i class="fas fa-check"></i> Link Building</li>
+                                <li><i class="fas fa-check"></i> Analytics & Reporting</li>
+                            </ul>
+                            <a href="#" class="service__link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Digital Marketing -->
+                        <div class="service__card">
+                            <div class="service__icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <h3 class="service__title">Digital Marketing</h3>
+                            <p class="service__description">
+                                Reach your target audience with powerful digital marketing campaigns. 
+                                We help you create meaningful connections and drive measurable results.
+                            </p>
+                            <ul class="service__features">
+                                <li><i class="fas fa-check"></i> Social Media Marketing</li>
+                                <li><i class="fas fa-check"></i> Content Marketing</li>
+                                <li><i class="fas fa-check"></i> Email Campaigns</li>
+                                <li><i class="fas fa-check"></i> PPC Advertising</li>
+                            </ul>
+                            <a href="#" class="service__link">
+                                Learn More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="why-us">
+            <div class="container">
+                <div class="section__header text-center">
+                    <span class="section__subtitle">Why Choose Us</span>
+                    <h2 class="section__title">We Deliver Excellence</h2>
+                </div>
+                <div class="why-us__grid">
+                    <div class="why-us__card">
+                        <div class="why-us__icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Innovative Solutions</h3>
+                        <p>We stay ahead of the curve with cutting-edge technologies and creative approaches.</p>
+                    </div>
+                    <div class="why-us__card">
+                        <div class="why-us__icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Client-Focused</h3>
+                        <p>Your success is our priority. We work closely with you to achieve your goals.</p>
+                    </div>
+                    <div class="why-us__card">
+                        <div class="why-us__icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Timely Delivery</h3>
+                        <p>We respect deadlines and ensure your projects are delivered on time, every time.</p>
+                    </div>
+                    <div class="why-us__card">
+                        <div class="why-us__icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Quality Assured</h3>
+                        <p>We maintain the highest standards of quality in everything we do.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="section__header text-center">
+                    <span class="section__subtitle">Get In Touch</span>
+                    <h2 class="section__title">Contact Us</h2>
+                </div>
+                <div class="contact__content">
+                    <div class="contact__info">
+                        <div class="contact__card">
+                            <div class="contact__icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h3>Our Location</h3>
+                            <p>123 Digital Street, Tech City, TC 12345</p>
+                        </div>
+                        <div class="contact__card">
+                            <div class="contact__icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <h3>Phone Number</h3>
+                            <p>+1 234 567 8900</p>
+                        </div>
+                        <div class="contact__card">
+                            <div class="contact__icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Email Address</h3>
+                            <p>info@digisolutions.com</p>
+                        </div>
+                        <div class="contact__social">
+                            <a href="#" class="social__link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social__link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social__link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social__link"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact__form" id="contactForm">
+                        <div class="form__group">
+                            <input type="text" id="contactName" placeholder="Your Name" required>
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="form__group">
+                            <input type="email" id="contactEmail" placeholder="Your Email" required>
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="form__group">
+                            <input type="text" id="contactSubject" placeholder="Subject">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        <div class="form__group">
+                            <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <a href="#home" class="footer__logo">
+                        <img src="img/Profi-half.jpg" alt="Logo" class="logo-img">
+                        <span>DigiSolutions</span>
+                    </a>
+                    <p>Your trusted partner for digital success. We help businesses grow and thrive in the digital world.</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer__links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">SEO</a></li>
+                        <li><a href="#services">Digital Marketing</a></li>
+                        <li><a href="#services">Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer__newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates and offers</p>
+                    <form class="newsletter__form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2025 DigiSolutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2><i class="fas fa-shopping-cart"></i> Place Your Order</h2>
+                <button class="modal__close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <form id="orderForm">
+                    <div class="form__group">
+                        <label for="name">
+                            <i class="fas fa-user"></i> Full Name
+                        </label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form__group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i> Phone Number <span class="required">*</span>
+                        </label>
+                        <input type="tel" id="phone" name="phone" 
+                               placeholder="Enter phone number (digits only)" 
+                               required
+                               pattern="[0-9]{10,15}"
+                               title="Please enter a valid phone number (10-15 digits)">
+                        <small class="form__hint">Only numbers are allowed</small>
+                    </div>
+                    <div class="form__group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email ID <span class="required">*</span>
+                        </label>
+                        <input type="email" id="email" name="email" 
+                               placeholder="Enter your email address" 
+                               required>
+                        <small class="form__hint error">Email is mandatory</small>
+                    </div>
+                    <div class="form__group">
+                        <label for="service">
+                            <i class="fas fa-cog"></i> Select Service
+                        </label>
+                        <select id="service" name="service">
+                            <option value="">Choose a service</option>
+                            <option value="web-development">Web Development</option>
+                            <option value="seo">SEO</option>
+                            <option value="digital-marketing">Digital Marketing</option>
+                            <option value="consulting">Consulting</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label for="message">
+                            <i class="fas fa-comment"></i> Message
+                        </label>
+                        <textarea id="message" name="message" rows="4" 
+                                  placeholder="Tell us about your project"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                        <i class="fas fa-paper-plane"></i> Submit Order
+                    </button>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <p><i class="fas fa-lock"></i> Your information is secure and will be saved locally</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="success-popup" id="successPopup">
+        <div class="success-popup__content">
+            <div class="success-popup__icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Submit Success</h3>
+            <p>Your order has been saved successfully!</p>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
