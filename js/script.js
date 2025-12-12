@@ -252,22 +252,27 @@ function showError(message) {
     }, 3000);
 }
 
-// ===== Lift Button - Navigate to Services =====
+// ===== Lift Button - Toggle Services =====
 liftBtn.addEventListener('click', function() {
-    // Show services content
-    servicesContent.classList.add('show');
-    this.classList.add('active');
-    this.innerHTML = '<i class="fas fa-chevron-up"></i> Close';
+    // Toggle services content
+    servicesContent.classList.toggle('show');
+    this.classList.toggle('active');
     
-    // Scroll to services section
-    const servicesSection = document.getElementById('services');
-    const headerHeight = header.offsetHeight;
-    const targetPosition = servicesSection.offsetTop - headerHeight;
-    
-    window.scrollTo({
-        top: targetPosition,
-        behavior: 'smooth'
-    });
+    if (servicesContent.classList.contains('show')) {
+        this.innerHTML = '<i class="fas fa-chevron-up"></i> Close';
+        
+        // Scroll to services section
+        const servicesSection = document.getElementById('services');
+        const headerHeight = header.offsetHeight;
+        const targetPosition = servicesSection.offsetTop - headerHeight;
+        
+        window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+        });
+    } else {
+        this.innerHTML = '<i class="fas fa-chevron-down"></i> Lift';
+    }
 });
 
 // ===== Back to Top =====
