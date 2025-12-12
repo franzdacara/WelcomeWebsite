@@ -17,6 +17,19 @@ const backToTop = document.getElementById('backToTop');
 const statNumbers = document.querySelectorAll('.stat__number');
 const contactForm = document.getElementById('contactForm');
 
+// Login Elements
+const loginBtn = document.getElementById('loginBtn');
+const loginModal = document.getElementById('loginModal');
+const loginModalClose = document.getElementById('loginModalClose');
+const loginForm = document.getElementById('loginForm');
+const loginNavItem = document.getElementById('loginNavItem');
+const userNavItem = document.getElementById('userNavItem');
+const userBtn = document.getElementById('userBtn');
+const userDropdown = document.getElementById('userDropdown');
+const logoutBtn = document.getElementById('logoutBtn');
+const registerFromLogin = document.getElementById('registerFromLogin');
+const loginPhone = document.getElementById('loginPhone');
+
 // ===== Preloader =====
 window.addEventListener('load', () => {
     setTimeout(() => {
@@ -70,18 +83,36 @@ orderBtn.addEventListener('click', (e) => {
     loadSavedData();
 });
 
-modalClose.addEventListener('click', closeModal);
-modalOverlay.addEventListener('click', closeModal);
+modalClose.addEventListener('click', closeOrderModal);
 
-function closeModal() {
+function closeOrderModal() {
     orderModal.classList.remove('show');
     document.body.style.overflow = '';
 }
 
+function closeLoginModal() {
+    loginModal.classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+// Close modals when clicking overlay
+document.querySelectorAll('.modal__overlay').forEach(overlay => {
+    overlay.addEventListener('click', () => {
+        orderModal.classList.remove('show');
+        loginModal.classList.remove('show');
+        document.body.style.overflow = '';
+    });
+});
+
 // Close modal with Escape key
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && orderModal.classList.contains('show')) {
-        closeModal();
+    if (e.key === 'Escape') {
+        if (orderModal.classList.contains('show')) {
+            closeOrderModal();
+        }
+        if (loginModal.classList.contains('show')) {
+            closeLoginModal();
+        }
     }
 });
 
@@ -142,7 +173,7 @@ orderForm.addEventListener('submit', function(e) {
     saveToLocalStorage(formData);
 
     // Close modal
-    closeModal();
+    closeOrderModal();
 
     // Show success popup
     showSuccessPopup();
@@ -221,16 +252,22 @@ function showError(message) {
     }, 3000);
 }
 
-// ===== Lift Button - Toggle Services =====
+// ===== Lift Button - Navigate to Services =====
 liftBtn.addEventListener('click', function() {
-    servicesContent.classList.toggle('show');
-    this.classList.toggle('active');
+    // Show services content
+    servicesContent.classList.add('show');
+    this.classList.add('active');
+    this.innerHTML = '<i class="fas fa-chevron-up"></i> Close';
     
-    if (servicesContent.classList.contains('show')) {
-        this.innerHTML = '<i class="fas fa-chevron-up"></i> Close';
-    } else {
-        this.innerHTML = '<i class="fas fa-chevron-down"></i> Lift';
-    }
+    // Scroll to services section
+    const servicesSection = document.getElementById('services');
+    const headerHeight = header.offsetHeight;
+    const targetPosition = servicesSection.offsetTop - headerHeight;
+    
+    window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+    });
 });
 
 // ===== Back to Top =====
@@ -353,12 +390,173 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
+// ===== LOGIN FUNCTIONALITY =====
+
+// Phone input for login - only numbers
+loginPhone.addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+
+loginPhone.addEventListener('keypress', function(e) {
+    if (!/[0-9]/.test(e.key)) {
+        e.preventDefault();
+    }
+});
+
+// Open Login Modal
+loginBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    loginModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+});
+
+// Close Login Modal
+loginModalClose.addEventListener('click', closeLoginModal);
+
+// Register from Login - opens Order modal
+registerFromLogin.addEventListener('click', () => {
+    closeLoginModal();
+    setTimeout(() => {
+        orderModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }, 300);
+});
+
+// User dropdown toggle
+userBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    userDropdown.classList.toggle('show');
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+    if (!userBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+        userDropdown.classList.remove('show');
+    }
+});
+
+// Login Form Submission
+loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const phone = document.getElementById('loginPhone').value.trim();
+
+    // Validate inputs
+    if (!email || !phone) {
+        showError('Please fill in all fields');
+        return;
+    }
+
+    // Get orders from local storage
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+    
+    // Find matching user
+    const user = orders.find(order => 
+        order.email.toLowerCase() === email.toLowerCase() && 
+        order.phone === phone
+    );
+
+    if (user) {
+        // Login successful
+        loginUser(user);
+        closeLoginModal();
+        showLoginSuccessPopup();
+        loginForm.reset();
+    } else {
+        showError('Invalid email or phone number. Please register first.');
+    }
+});
+
+// Login User Function
+function loginUser(userData) {
+    // Save logged in user to local storage
+    localStorage.setItem('loggedInUser', JSON.stringify(userData));
+    
+    // Update UI
+    updateLoginUI(true, userData);
+    
+    console.log('User logged in:', userData);
+}
+
+// Logout Function
+logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem('loggedInUser');
+    updateLoginUI(false);
+    userDropdown.classList.remove('show');
+    showLogoutMessage();
+});
+
+// Update Login UI
+function updateLoginUI(isLoggedIn, userData = null) {
+    if (isLoggedIn && userData) {
+        loginNavItem.style.display = 'none';
+        userNavItem.style.display = 'block';
+        
+        // Update user info
+        document.getElementById('userName').textContent = userData.name || 'User';
+        document.getElementById('userFullName').textContent = userData.name || 'User';
+        document.getElementById('userEmail').textContent = userData.email || '';
+        document.getElementById('userPhone').textContent = userData.phone || '';
+    } else {
+        loginNavItem.style.display = 'block';
+        userNavItem.style.display = 'none';
+    }
+}
+
+// Show Login Success Popup
+function showLoginSuccessPopup() {
+    const popup = successPopup.querySelector('.success-popup__content');
+    const originalH3 = popup.querySelector('h3').textContent;
+    const originalP = popup.querySelector('p').textContent;
+    
+    popup.querySelector('h3').textContent = 'Login Success';
+    popup.querySelector('p').textContent = 'Welcome back!';
+    
+    successPopup.classList.add('show');
+    
+    setTimeout(() => {
+        successPopup.classList.remove('show');
+        popup.querySelector('h3').textContent = originalH3;
+        popup.querySelector('p').textContent = originalP;
+    }, 2500);
+}
+
+// Show Logout Message
+function showLogoutMessage() {
+    const popup = successPopup.querySelector('.success-popup__content');
+    const originalH3 = popup.querySelector('h3').textContent;
+    const originalP = popup.querySelector('p').textContent;
+    const icon = popup.querySelector('.success-popup__icon');
+    
+    popup.querySelector('h3').textContent = 'Logged Out';
+    popup.querySelector('p').textContent = 'See you soon!';
+    icon.innerHTML = '<i class="fas fa-sign-out-alt"></i>';
+    
+    successPopup.classList.add('show');
+    
+    setTimeout(() => {
+        successPopup.classList.remove('show');
+        popup.querySelector('h3').textContent = originalH3;
+        popup.querySelector('p').textContent = originalP;
+        icon.innerHTML = '<i class="fas fa-check"></i>';
+    }, 2500);
+}
+
 // ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
     // Check for saved data in local storage
     const savedOrders = localStorage.getItem('orders');
     if (savedOrders) {
         console.log('Found saved orders in local storage:', JSON.parse(savedOrders));
+    }
+    
+    // Check if user is logged in
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (loggedInUser) {
+        const userData = JSON.parse(loggedInUser);
+        updateLoginUI(true, userData);
+        console.log('User already logged in:', userData);
     }
     
     // Trigger initial scroll check

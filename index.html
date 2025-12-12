@@ -19,7 +19,7 @@
         <nav class="nav container">
             <a href="#home" class="nav__logo">
                 <img src="img/Profi-half.jpg" alt="Digital Solutions Logo" class="logo-img">
-                <span>DigiSolutions</span>
+                <span>NikSolutions</span>
             </a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list">
@@ -29,7 +29,7 @@
                     <li class="nav__item">
                         <a href="#about" class="nav__link">About</a>
                     </li>
-                    <li class="nav__item">
+                    <li class="nav__item">  
                         <a href="#services" class="nav__link">Services</a>
                     </li>
                     <li class="nav__item">
@@ -39,6 +39,38 @@
                         <button class="btn btn-primary nav__order-btn" id="orderBtn">
                             <i class="fas fa-shopping-cart"></i> Order
                         </button>
+                    </li>
+                    <li class="nav__item" id="loginNavItem">
+                        <button class="btn btn-secondary nav__login-btn" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </li>
+                    <li class="nav__item nav__user" id="userNavItem" style="display: none;">
+                        <div class="user-dropdown">
+                            <button class="user-btn" id="userBtn">
+                                <i class="fas fa-user-circle"></i>
+                                <span id="userName">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="user-dropdown__menu" id="userDropdown">
+                                <div class="user-info">
+                                    <i class="fas fa-user"></i>
+                                    <span id="userFullName">User Name</span>
+                                </div>
+                                <div class="user-info">
+                                    <i class="fas fa-envelope"></i>
+                                    <span id="userEmail">user@email.com</span>
+                                </div>
+                                <div class="user-info">
+                                    <i class="fas fa-phone"></i>
+                                    <span id="userPhone">1234567890</span>
+                                </div>
+                                <hr>
+                                <button class="logout-btn" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </button>
+                            </div>
+                        </div>
                     </li>
                 </ul>
                 <div class="nav__close" id="nav-close">
@@ -57,7 +89,7 @@
         <section class="hero" id="home">
             <div class="hero__container container">
                 <div class="hero__content">
-                    <span class="hero__subtitle">Welcome to Digital Excellence</span>
+                    <span class="hero__subtitle">Welcome to our Website</span>
                     <h1 class="hero__title">
                         We Create <span class="highlight">Digital Solutions</span> 
                         That Drive Results
@@ -145,7 +177,7 @@
                         <div class="about__img-wrapper">
                             <img src="img/Profi-half.jpg" alt="About Us">
                             <div class="experience-badge">
-                                <span class="years">10+</span>
+                                <span class="years">5+</span>
                                 <span class="text">Years Experience</span>
                             </div>
                         </div>
@@ -242,27 +274,6 @@
                                 Learn More <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
-
-                        <!-- Digital Marketing -->
-                        <div class="service__card">
-                            <div class="service__icon">
-                                <i class="fas fa-bullhorn"></i>
-                            </div>
-                            <h3 class="service__title">Digital Marketing</h3>
-                            <p class="service__description">
-                                Reach your target audience with powerful digital marketing campaigns. 
-                                We help you create meaningful connections and drive measurable results.
-                            </p>
-                            <ul class="service__features">
-                                <li><i class="fas fa-check"></i> Social Media Marketing</li>
-                                <li><i class="fas fa-check"></i> Content Marketing</li>
-                                <li><i class="fas fa-check"></i> Email Campaigns</li>
-                                <li><i class="fas fa-check"></i> PPC Advertising</li>
-                            </ul>
-                            <a href="#" class="service__link">
-                                Learn More <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -336,7 +347,7 @@
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <h3>Email Address</h3>
-                            <p>info@digisolutions.com</p>
+                            <p>info@niksolutions.com</p>
                         </div>
                         <div class="contact__social">
                             <a href="#" class="social__link"><i class="fab fa-facebook-f"></i></a>
@@ -378,7 +389,7 @@
                 <div class="footer__brand">
                     <a href="#home" class="footer__logo">
                         <img src="img/Profi-half.jpg" alt="Logo" class="logo-img">
-                        <span>DigiSolutions</span>
+                        <span>NikSolutions</span>
                     </a>
                     <p>Your trusted partner for digital success. We help businesses grow and thrive in the digital world.</p>
                 </div>
@@ -410,7 +421,7 @@
                 </div>
             </div>
             <div class="footer__bottom">
-                <p>&copy; 2025 DigiSolutions. All rights reserved.</p>
+                <p>&copy; 2025 NikSolutions. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -479,6 +490,53 @@
             </div>
             <div class="modal__footer">
                 <p><i class="fas fa-lock"></i> Your information is secure and will be saved locally</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+                <button class="modal__close" id="loginModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal__body">
+                <form id="loginForm">
+                    <div class="form__group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i> Email ID <span class="required">*</span>
+                        </label>
+                        <input type="email" id="loginEmail" name="loginEmail" 
+                               placeholder="Enter your registered email" 
+                               required>
+                    </div>
+                    <div class="form__group">
+                        <label for="loginPhone">
+                            <i class="fas fa-phone"></i> Phone Number <span class="required">*</span>
+                        </label>
+                        <input type="tel" id="loginPhone" name="loginPhone" 
+                               placeholder="Enter your registered phone number" 
+                               required
+                               pattern="[0-9]{10,15}">
+                        <small class="form__hint">Only numbers are allowed</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="login__divider">
+                    <span>Don't have an account?</span>
+                </div>
+                <button class="btn btn-secondary btn-lg btn-block" id="registerFromLogin">
+                    <i class="fas fa-user-plus"></i> Register via Order
+                </button>
+            </div>
+            <div class="modal__footer">
+                <p><i class="fas fa-info-circle"></i> Login with your registered email and phone number</p>
             </div>
         </div>
     </div>

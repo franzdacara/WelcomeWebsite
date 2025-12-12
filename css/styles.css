@@ -602,7 +602,6 @@ input, textarea, select {
 
 .services__content {
     max-height: 0;
-    overflow: hidden;
     opacity: 0;
     transition: max-height 0.6s ease, opacity 0.6s ease;
 }
@@ -614,7 +613,7 @@ input, textarea, select {
 
 .services__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 30px;
 }
 
@@ -1008,10 +1007,11 @@ input, textarea, select {
     background: var(--white);
     border-radius: var(--border-radius-lg);
     width: 100%;
-    max-width: 500px;
+    max-width: 650px;
     max-height: 90vh;
-    overflow-y: auto;
     animation: slideUp 0.4s ease;
+    overflow-y: auto;
+
 }
 
 @keyframes slideUp {
@@ -1409,4 +1409,139 @@ input, textarea, select {
         padding: 40px 30px;
         margin: 20px;
     }
+}
+
+/* ===== Login Button & User Dropdown ===== */
+.nav__login-btn {
+    padding: 10px 24px;
+}
+
+.nav__user {
+    position: relative;
+}
+
+.user-dropdown {
+    position: relative;
+}
+
+.user-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.header.scrolled .user-btn {
+    background: var(--gray-100);
+    color: var(--gray-800);
+}
+
+.user-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.header.scrolled .user-btn:hover {
+    background: var(--gray-200);
+}
+
+.user-btn i:first-child {
+    font-size: 20px;
+}
+
+.user-dropdown__menu {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-xl);
+    min-width: 250px;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+    z-index: 100;
+}
+
+.user-dropdown__menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--gray-700);
+    font-size: 14px;
+}
+
+.user-info i {
+    color: var(--primary-color);
+    width: 20px;
+}
+
+.user-dropdown__menu hr {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin: 15px 0;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: var(--error-color);
+    color: var(--white);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* Login Modal Divider */
+.login__divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+}
+
+.login__divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gray-200);
+}
+
+.login__divider span {
+    position: relative;
+    background: var(--white);
+    padding: 0 15px;
+    color: var(--gray-500);
+    font-size: 14px;
+}
+
+/* Login Success Message */
+.login-success-popup .success-popup__content h3 {
+    color: var(--primary-color);
 }
